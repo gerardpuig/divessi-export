@@ -6,7 +6,7 @@ import csv
 
 def main():
     response = SSIApi(username, password).get_divelog()
-    with open('divelog.csv', 'w', newline='') as file:
+    with open('divelog.csv', 'w', newline='', encoding='utf-8-sig') as file:
         writer = csv.DictWriter(file, fieldnames=response[0].keys())
         writer.writeheader()
 
