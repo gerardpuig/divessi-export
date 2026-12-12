@@ -51,7 +51,7 @@ class SSIApi:
         response_data = self._get_json("get_wildlife_vars", token=self.token)
         wildlife = {}
         for animal in response_data["wildlife"]["animal"]:
-            wildlife[animal["id"]] = animal["title_key"]
+            wildlife[str(animal["id"])] = animal["title_key"]
 
         return wildlife
 
@@ -68,7 +68,7 @@ class SSIApi:
             nitrox_percent = divelog["odin_user_log_ean_percent"]
 
             animals = [
-                wildlife[animal_id] for animal_id in divelog["odin_user_log_animal_ids"]
+                wildlife.get(str(animal_id), f"animal_{animal_id}") for animal_id in divelog["odin_user_log_animal_ids"]
             ]
 
             logbook.append(

@@ -52,7 +52,7 @@ def test_get_divelog():
     ), requests_mock.Mocker() as m:
         m.get(
             f"{BASE_URL}?what=get_wildlife_vars",
-            json={"wildlife": {"animal": []}},
+            json={"wildlife": {"animal": [{"id": "162", "title_key": "eagle_ray"}]}},
         )
         m.get(
             f"{BASE_URL}?what=get_divelog",
@@ -82,7 +82,7 @@ def test_get_divelog():
                         "odin_user_log_amv_l": 13,
                         "odin_user_log_gear_details": "5mm",
                         "odin_user_log_divecenter_confirmed_name": "SSI Dive Center",
-                        "odin_user_log_animal_ids": [],
+                        "odin_user_log_animal_ids": [162, 999],
                         "odin_user_log_depthDataset": [],
                         "odin_user_log_tempDataset": [],
                     }
@@ -123,6 +123,7 @@ def test_get_divelog():
     assert dive["consumption_l"] == 13
     assert dive["gear_details"] == "5mm"
     assert dive["divecenter"] == "SSI Dive Center"
+    assert dive["animals"] == "eagle_ray, animal_999"
 
 
 def test_get_wildlife_encodes_token():
